@@ -149,7 +149,7 @@
           </div>
 
           <h2 class="text-base sm:text-lg font-bold text-slate-900">
-            Select a city to display it on the map
+            Select or tap any city from the table
           </h2>
         </div>
       </div>
@@ -239,45 +239,45 @@
      * Sorted alphabetically by city name
      */
     const GARES_DATA = [
-      { id: 1,  name: "Bakandesso-Sogbeni", country: "Cote d'Ivoire", iso: "CI", lat: 7.8900,  lng: -7.6700 },
-      { id: 2,  name: "Bangolo",            country: "Cote d'Ivoire", iso: "CI", lat: 7.0122,  lng: -7.4864 },
-      { id: 3,  name: "Beyla",              country: "Guinee",        iso: "GN", lat: 8.6906,  lng: -8.6486 },
-      { id: 4,  name: "Biankouma",          country: "Cote d'Ivoire", iso: "CI", lat: 7.7353,  lng: -7.6139 },
-      { id: 5,  name: "Bonon",              country: "Cote d'Ivoire", iso: "CI", lat: 6.9275,  lng: -6.0606 },
-      { id: 6,  name: "Booko",              country: "Cote d'Ivoire", iso: "CI", lat: 8.6333,  lng: -7.6667 },
-      { id: 7,  name: "Bouaflé",            country: "Cote d'Ivoire", iso: "CI", lat: 6.9804,  lng: -5.7442 },
-      { id: 8,  name: "Boula",              country: "Guinee",        iso: "GN", lat: 9.5333,  lng: -9.5000 },
-      { id: 9,  name: "Branama",            country: "Guinee",        iso: "GN", lat: 9.3500,  lng: -9.2333 },
-      { id: 10, name: "Conakry",            country: "Guinee",        iso: "GN", lat: 9.6412,  lng: -13.5784 },
-      { id: 11, name: "Danané",             country: "Cote d'Ivoire", iso: "CI", lat: 7.2596,  lng: -8.1550 },
-      { id: 12, name: "Faranah",            country: "Guinee",        iso: "GN", lat: 10.0404, lng: -10.7434 },
-      { id: 13, name: "Foungbesso",         country: "Cote d'Ivoire", iso: "CI", lat: 7.9833,  lng: -7.7500 },
-      { id: 14, name: "Gbéléban",           country: "Cote d'Ivoire", iso: "CI", lat: 9.8167,  lng: -8.4333 },
-      { id: 15, name: "Gonaté",             country: "Cote d'Ivoire", iso: "CI", lat: 7.1333,  lng: -6.7000 },
-      { id: 16, name: "Guéckédou",          country: "Guinee",        iso: "GN", lat: 8.5674,  lng: -10.1336 },
-      { id: 17, name: "Guessabo",           country: "Cote d'Ivoire", iso: "CI", lat: 6.7833,  lng: -6.9667 },
-      { id: 18, name: "Issia",              country: "Cote d'Ivoire", iso: "CI", lat: 6.4922,  lng: -6.5856 },
-      { id: 19, name: "Kankan",             country: "Guinee",        iso: "GN", lat: 10.3854, lng: -9.3057 },
-      { id: 20, name: "Kindia",             country: "Guinee",        iso: "GN", lat: 10.0569, lng: -12.8658 },
-      { id: 21, name: "Kissidougou",        country: "Guinee",        iso: "GN", lat: 9.1848,  lng: -10.0999 },
-      { id: 22, name: "Logoualé",           country: "Cote d'Ivoire", iso: "CI", lat: 7.1500,  lng: -7.3167 },
-      { id: 23, name: "Lola",               country: "Guinee",        iso: "GN", lat: 7.8033,  lng: -8.5244 },
-      { id: 24, name: "Macenta",            country: "Guinee",        iso: "GN", lat: 8.5435,  lng: -9.4710 },
-      { id: 25, name: "Mahapleu",           country: "Cote d'Ivoire", iso: "CI", lat: 7.3667,  lng: -8.0667 },
-      { id: 26, name: "Mamou",              country: "Guinee",        iso: "GN", lat: 10.3755, lng: -12.0915 },
-      { id: 27, name: "Man",                country: "Cote d'Ivoire", iso: "CI", lat: 7.4125,  lng: -7.5538 },
-      { id: 28, name: "Mandiana",           country: "Guinee",        iso: "GN", lat: 10.6258, lng: -8.6942 },
-      { id: 29, name: "Mankono",            country: "Cote d'Ivoire", iso: "CI", lat: 8.0586,  lng: -6.1897 },
-      { id: 30, name: "Massala",            country: "Cote d'Ivoire", iso: "CI", lat: 8.3167,  lng: -7.6833 },
-      { id: 31, name: "Monrovia",           country: "Liberia",       iso: "LR", lat: 6.3004,  lng: -10.7969 },
-      { id: 32, name: "N'Zérékoré",         country: "Guinee",        iso: "GN", lat: 7.7562,  lng: -8.8179 },
-      { id: 33, name: "Ouaninou",           country: "Cote d'Ivoire", iso: "CI", lat: 8.2333,  lng: -7.8667 },
-      { id: 34, name: "Sangouiné",          country: "Cote d'Ivoire", iso: "CI", lat: 7.3167,  lng: -7.7667 },
-      { id: 35, name: "Séguéla",            country: "Cote d'Ivoire", iso: "CI", lat: 7.9611,  lng: -6.6731 },
-      { id: 36, name: "Sifié",              country: "Cote d'Ivoire", iso: "CI", lat: 8.2000,  lng: -6.3000 },
-      { id: 37, name: "Sinko",              country: "Guinee",        iso: "GN", lat: 8.8763,  lng: -8.2723 },
-      { id: 38, name: "Tenikro",            country: "Guinee",        iso: "GN", lat: 8.6500,  lng: -8.4000 },
-      { id: 39, name: "Zouan-Hounien",      country: "Cote d'Ivoire", iso: "CI", lat: 6.9167,  lng: -8.2167 }
+      { id: 1,  name: "Bakandesso-Sogbeni", country: "Côte d'Ivoire", iso: "CI", lat: 7.8855,  lng: -7.6726,  tz: "Africa/Abidjan" },
+      { id: 2,  name: "Bangolo",            country: "Côte d'Ivoire", iso: "CI", lat: 7.0122,  lng: -7.4864,  tz: "Africa/Abidjan" },
+      { id: 3,  name: "Beyla",              country: "Guinée",        iso: "GN", lat: 8.6906,  lng: -8.6486,  tz: "Africa/Conakry" },
+      { id: 4,  name: "Biankouma",          country: "Côte d'Ivoire", iso: "CI", lat: 7.7353,  lng: -7.6139,  tz: "Africa/Abidjan" },
+      { id: 5,  name: "Bonon",              country: "Côte d'Ivoire", iso: "CI", lat: 6.9275,  lng: -6.0606,  tz: "Africa/Abidjan" },
+      { id: 6,  name: "Booko",              country: "Côte d'Ivoire", iso: "CI", lat: 8.8680,  lng: -7.7876,  tz: "Africa/Abidjan" },
+      { id: 7,  name: "Bouaflé",            country: "Côte d'Ivoire", iso: "CI", lat: 6.9804,  lng: -5.7442,  tz: "Africa/Abidjan" },
+      { id: 8,  name: "Boula",              country: "Guinée",        iso: "GN", lat: 9.9833,  lng: -8.4167,  tz: "Africa/Conakry" },
+      { id: 9,  name: "Branama",            country: "Guinée",        iso: "GN", lat: 10.3667, lng: -9.5500,  tz: "Africa/Conakry" },
+      { id: 10, name: "Conakry",            country: "Guinée",        iso: "GN", lat: 9.6412,  lng: -13.5784, tz: "Africa/Conakry" },
+      { id: 11, name: "Danané",             country: "Côte d'Ivoire", iso: "CI", lat: 7.2596,  lng: -8.1550,  tz: "Africa/Abidjan" },
+      { id: 12, name: "Faranah",            country: "Guinée",        iso: "GN", lat: 10.0404, lng: -10.7434, tz: "Africa/Conakry" },
+      { id: 13, name: "Foungbesso",         country: "Côte d'Ivoire", iso: "CI", lat: 7.9483,  lng: -7.6764,  tz: "Africa/Abidjan" },
+      { id: 14, name: "Gbéléban",           country: "Côte d'Ivoire", iso: "CI", lat: 9.5846,  lng: -8.1318,  tz: "Africa/Abidjan" },
+      { id: 15, name: "Gonaté",             country: "Côte d'Ivoire", iso: "CI", lat: 6.9042,  lng: -6.2456,  tz: "Africa/Abidjan" },
+      { id: 16, name: "Guéckédou",          country: "Guinée",        iso: "GN", lat: 8.5674,  lng: -10.1336, tz: "Africa/Conakry" },
+      { id: 17, name: "Guessabo",           country: "Côte d'Ivoire", iso: "CI", lat: 6.7367,  lng: -6.9549,  tz: "Africa/Abidjan" },
+      { id: 18, name: "Issia",              country: "Côte d'Ivoire", iso: "CI", lat: 6.4922,  lng: -6.5856,  tz: "Africa/Abidjan" },
+      { id: 19, name: "Kankan",             country: "Guinée",        iso: "GN", lat: 10.3854, lng: -9.3057,  tz: "Africa/Conakry" },
+      { id: 20, name: "Kindia",             country: "Guinée",        iso: "GN", lat: 10.0569, lng: -12.8658, tz: "Africa/Conakry" },
+      { id: 21, name: "Kissidougou",        country: "Guinée",        iso: "GN", lat: 9.1848,  lng: -10.0999, tz: "Africa/Conakry" },
+      { id: 22, name: "Logoualé",           country: "Côte d'Ivoire", iso: "CI", lat: 7.1115,  lng: -7.5478,  tz: "Africa/Abidjan" },
+      { id: 23, name: "Lola",               country: "Guinée",        iso: "GN", lat: 7.8033,  lng: -8.5244,  tz: "Africa/Conakry" },
+      { id: 24, name: "Macenta",            country: "Guinée",        iso: "GN", lat: 8.5435,  lng: -9.4710,  tz: "Africa/Conakry" },
+      { id: 25, name: "Mahapleu",           country: "Côte d'Ivoire", iso: "CI", lat: 7.2228,  lng: -7.9346,  tz: "Africa/Abidjan" },
+      { id: 26, name: "Mamou",              country: "Guinée",        iso: "GN", lat: 10.3755, lng: -12.0915, tz: "Africa/Conakry" },
+      { id: 27, name: "Man",                country: "Côte d'Ivoire", iso: "CI", lat: 7.4125,  lng: -7.5538,  tz: "Africa/Abidjan" },
+      { id: 28, name: "Mandiana",           country: "Guinée",        iso: "GN", lat: 10.6258, lng: -8.6942,  tz: "Africa/Conakry" },
+      { id: 29, name: "Mankono",            country: "Côte d'Ivoire", iso: "CI", lat: 8.0586,  lng: -6.1897,  tz: "Africa/Abidjan" },
+      { id: 30, name: "Massala",            country: "Côte d'Ivoire", iso: "CI", lat: 7.8976,  lng: -6.4371,  tz: "Africa/Abidjan" },
+      { id: 31, name: "Monrovia",           country: "Liberia",       iso: "LR", lat: 6.3004,  lng: -10.7969, tz: "Africa/Monrovia" },
+      { id: 32, name: "N'Zérékoré",         country: "Guinée",        iso: "GN", lat: 7.7562,  lng: -8.8179,  tz: "Africa/Conakry" },
+      { id: 33, name: "Ouaninou",           country: "Côte d'Ivoire", iso: "CI", lat: 8.2375,  lng: -7.8672,  tz: "Africa/Abidjan" },
+      { id: 34, name: "Sangouiné",          country: "Côte d'Ivoire", iso: "CI", lat: 7.2725,  lng: -7.7789,  tz: "Africa/Abidjan" },
+      { id: 35, name: "Séguéla",            country: "Côte d'Ivoire", iso: "CI", lat: 7.9611,  lng: -6.6731,  tz: "Africa/Abidjan" },
+      { id: 36, name: "Sifié",              country: "Côte d'Ivoire", iso: "CI", lat: 7.9839,  lng: -6.9273,  tz: "Africa/Abidjan" },
+      { id: 37, name: "Sinko",              country: "Guinée",        iso: "GN", lat: 8.8763,  lng: -8.2723,  tz: "Africa/Conakry" },
+      { id: 38, name: "Tienkoro",           country: "Guinée",        iso: "GN", lat: 8.8333,  lng: -8.0000,  tz: "Africa/Conakry" },
+      { id: 39, name: "Zouan-Hounien",      country: "Côte d'Ivoire", iso: "CI", lat: 6.9167,  lng: -8.2167,  tz: "Africa/Abidjan" }
     ];
 
     // Country styling tokens
