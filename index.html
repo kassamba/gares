@@ -58,157 +58,17 @@
   <!-- Main Responsive Viewport Shell (Map on top on mobile, split-screen on desktop) -->
   <div class="flex flex-col-reverse lg:flex-row h-[100dvh] w-full overflow-hidden">
 
-    <!-- LEFT / BOTTOM PANEL: Header, Search, Country Filter Pills & Interactive Table -->
+    <!-- LEFT / BOTTOM PANEL: Interactive Table -->
     <aside
       id="tablePanel"
       class="flex flex-col w-full lg:w-[46%] lg:min-w-[480px] xl:max-w-[640px] h-[54dvh] lg:h-[100dvh] bg-white border-t lg:border-t-0 lg:border-r border-slate-200/90 shadow-sm z-20 transition-all duration-300"
     >
-      <!-- Top Header & Controls -->
-      <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-slate-200/80 bg-white shrink-0">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white shadow-sm">
-                <!-- Compass / Transit Pin Icon -->
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-              </span>
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                West Africa Gares Explorer
-              </h1>
-            </div>
-            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
-              39 Transit Stations · Côte d'Ivoire, Guinée &amp; Liberia
-            </p>
-          </div>
-
-          <!-- Right Header Actions: Export CSV + Mobile View Switcher -->
-          <div class="flex items-center gap-2">
-            <span
-              id="confirmedProgressBadge"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/80"
-              title="Reviewed and confirmed stations"
-            >
-              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-              </svg>
-              <span id="confirmedProgressText">0 / 39 Confirmed</span>
-            </span>
-            <button
-              id="exportCsvBtn"
-              type="button"
-              title="Download filtered table with review status as CSV"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] rounded-lg border border-slate-200/80 transition cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-              </svg>
-              <span>Export CSV</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Search Input (Accent-insensitive) -->
-        <div class="relative mt-3">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-            </svg>
-          </div>
-          <input
-            id="searchInput"
-            type="text"
-            autocomplete="off"
-            placeholder="Search gare or country (e.g., Seguela, Nzerekore, Conakry)..."
-            class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-16 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 transition"
-          />
-          <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 gap-1.5">
-            <button
-              id="clearSearchBtn"
-              type="button"
-              aria-label="Clear search"
-              class="hidden p-1 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-200/70 transition cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <kbd class="hidden sm:inline-flex items-center rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-              /
-            </kbd>
-          </div>
-        </div>
-
-        <!-- Country Filter Pills & Mobile Layout Toggle -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-          <div id="filterPills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by country">
-            <button
-              type="button"
-              data-filter="ALL"
-              class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white shadow-xs"
-            >
-              <span>All</span>
-              <span class="px-1.5 py-0.2 rounded-full text-[11px] bg-white/20 text-white" id="countAll">39</span>
-            </button>
-
-            <button
-              type="button"
-              data-filter="CI"
-              class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-900 border border-transparent"
-            >
-              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-              <span>CI</span>
-              <span class="text-[11px] opacity-75" id="countCI">(23)</span>
-            </button>
-
-            <button
-              type="button"
-              data-filter="GN"
-              class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-transparent"
-            >
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-              <span>GN</span>
-              <span class="text-[11px] opacity-75" id="countGN">(15)</span>
-            </button>
-
-            <button
-              type="button"
-              data-filter="LR"
-              class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-900 border border-transparent"
-            >
-              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-              <span>LR</span>
-              <span class="text-[11px] opacity-75" id="countLR">(1)</span>
-            </button>
-
-            <button
-              id="unconfirmedOnlyBtn"
-              type="button"
-              aria-pressed="false"
-              title="Show only stations not yet confirmed"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/75 border border-transparent"
-            >
-              <span class="w-2 h-2 rounded-full bg-slate-400" id="unconfirmedDot"></span>
-              <span>Unconfirmed</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       <!-- Scrollable Data Table Container -->
       <div id="tableScrollContainer" class="flex-1 overflow-auto relative bg-white">
-        <table class="w-full text-left border-collapse min-w-[510px]">
+        <table class="w-full text-left border-collapse">
           <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500 select-none">
             <tr>
-              <th scope="col" data-sort="confirmed" class="sort-header py-2.5 pl-3 sm:pl-5 pr-1 w-10 text-center cursor-pointer hover:text-slate-900 transition" title="Sort by Confirmed status">
-                <div class="flex items-center justify-center gap-0.5">
-                  <span>OK</span>
-                  <span class="sort-icon text-slate-300" data-col="confirmed">↕</span>
-                </div>
-              </th>
-              <th scope="col" data-sort="name" class="sort-header py-2.5 pl-2 pr-2 cursor-pointer hover:text-slate-900 transition">
+              <th scope="col" data-sort="name" class="sort-header py-2.5 pl-4 sm:pl-6 pr-2 cursor-pointer hover:text-slate-900 transition">
                 <div class="flex items-center gap-1">
                   <span>City Name</span>
                   <span class="sort-icon text-slate-900" data-col="name">↑</span>
@@ -220,22 +80,10 @@
                   <span class="sort-icon text-slate-300" data-col="country">↕</span>
                 </div>
               </th>
-              <th scope="col" data-sort="iso" class="sort-header py-2.5 px-2 cursor-pointer hover:text-slate-900 transition">
+              <th scope="col" data-sort="iso" class="sort-header py-2.5 pl-2 pr-4 sm:pr-6 cursor-pointer hover:text-slate-900 transition">
                 <div class="flex items-center gap-1">
                   <span>ISO</span>
                   <span class="sort-icon text-slate-300" data-col="iso">↕</span>
-                </div>
-              </th>
-              <th scope="col" data-sort="lat" class="sort-header py-2.5 px-2 text-right cursor-pointer hover:text-slate-900 transition">
-                <div class="flex items-center justify-end gap-1">
-                  <span>Latitude</span>
-                  <span class="sort-icon text-slate-300" data-col="lat">↕</span>
-                </div>
-              </th>
-              <th scope="col" data-sort="lng" class="sort-header py-2.5 pl-2 pr-4 sm:pr-6 text-right cursor-pointer hover:text-slate-900 transition">
-                <div class="flex items-center justify-end gap-1">
-                  <span>Longitude</span>
-                  <span class="sort-icon text-slate-300" data-col="lng">↕</span>
                 </div>
               </th>
             </tr>
@@ -244,26 +92,6 @@
             <!-- Rows injected dynamically via JS -->
           </tbody>
         </table>
-
-        <!-- Empty Search State -->
-        <div id="emptyState" class="hidden flex-col items-center justify-center py-14 px-6 text-center">
-          <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-            </svg>
-          </div>
-          <p class="text-sm font-semibold text-slate-800">No matching gares found</p>
-          <p class="text-xs text-slate-500 mt-1 max-w-xs">
-            Try clearing your search filter or switching back to all countries.
-          </p>
-          <button
-            id="resetFiltersEmptyBtn"
-            type="button"
-            class="mt-3.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer"
-          >
-            Reset Filters
-          </button>
-        </div>
       </div>
 
       <!-- Subtle Table Footer Status -->
@@ -321,17 +149,8 @@
           </div>
 
           <h2 class="text-base sm:text-lg font-bold text-slate-900">
-            Select or tap any city from the table
+            Select a city to display it on the map
           </h2>
-          <p class="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
-            Click any gare on the left to center and pin that single location on Google Maps—no API key required.
-          </p>
-
-          <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-center gap-3 text-[11px] font-medium text-slate-500">
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-600"></span>CI (23)</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>GN (15)</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600"></span>LR (1)</span>
-          </div>
         </div>
       </div>
 
@@ -490,49 +309,13 @@
     };
 
     // Application State
-    const STORAGE_KEY = 'wa_gares_confirmed_ids_v1';
-
-    function loadConfirmedIds() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return new Set();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? new Set(parsed) : new Set();
-      } catch (e) {
-        return new Set();
-      }
-    }
-
-    function saveConfirmedIds(idSet) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...idSet]));
-      } catch (e) {
-        // Ignore storage quota / sandbox restrictions
-      }
-    }
-
     const state = {
-      searchQuery: '',
-      countryFilter: 'ALL',
-      unconfirmedOnly: false,
       sortKey: 'name',
       sortDir: 'asc',
       selectedId: null,
       mapType: 'm',      // 'm' = Map, 'k' = Satellite
-      zoomLevel: 8,      // 7 = Country, 8 = Region (default), 10 = District, 12 = Town
-      confirmedIds: loadConfirmedIds()
+      zoomLevel: 8       // 7 = Country, 8 = Region (default), 10 = District, 12 = Town
     };
-
-    /**
-     * Normalize strings for accent-insensitive search
-     */
-    function normalizeText(str) {
-      return String(str || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .trim();
-    }
 
     /**
      * Escape HTML special characters
@@ -547,33 +330,13 @@
     }
 
     /**
-     * Return filtered and sorted list of gares
+     * Return sorted list of gares
      */
-    function getFilteredAndSortedGares() {
-      const normalizedQuery = normalizeText(state.searchQuery);
+    function getSortedGares() {
       const dirMultiplier = state.sortDir === 'asc' ? 1 : -1;
 
-      const filtered = GARES_DATA.filter((item) => {
-        if (state.countryFilter !== 'ALL' && item.iso !== state.countryFilter) {
-          return false;
-        }
-        if (state.unconfirmedOnly && state.confirmedIds.has(item.id)) {
-          return false;
-        }
-        if (!normalizedQuery) return true;
-
-        const haystack = normalizeText(`${item.name} ${item.country} ${item.iso}`);
-        return haystack.includes(normalizedQuery);
-      });
-
-      return filtered.sort((a, b) => {
+      return [...GARES_DATA].sort((a, b) => {
         const key = state.sortKey;
-        if (key === 'confirmed') {
-          const aVal = state.confirmedIds.has(a.id) ? 1 : 0;
-          const bVal = state.confirmedIds.has(b.id) ? 1 : 0;
-          if (aVal !== bVal) return (aVal - bVal) * dirMultiplier;
-          return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
-        }
         if (key === 'lat' || key === 'lng') {
           return (a[key] - b[key]) * dirMultiplier;
         }
@@ -597,26 +360,6 @@
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-2');
       }, 2200);
-    }
-
-    /**
-     * Copy text to clipboard using reliable fallback
-     */
-    function copyTextToClipboard(text) {
-      try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast(`Copied: ${text}`);
-      } catch (err) {
-        showToast('Unable to copy coordinates');
-      }
     }
 
     /**
@@ -649,9 +392,9 @@
     }
 
     /**
-     * Select a gare by ID, update table highlight, and render map
+     * Select a gare and center it on Google Maps
      */
-    function selectGare(id, options = { scrollRow: true }) {
+    function selectGare(id, { scrollRow = true } = {}) {
       const gare = GARES_DATA.find((g) => g.id === id);
       if (!gare) return;
 
@@ -659,7 +402,7 @@
       renderTable();
       renderGoogleMapForCity(gare);
 
-      if (options.scrollRow) {
+      if (scrollRow) {
         const rowEl = document.querySelector(`tr[data-gare-id="${id}"]`);
         if (rowEl) {
           rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -668,10 +411,11 @@
     }
 
     /**
-     * Clear active map selection and return to empty prompt
+     * Clear selection and return to empty welcome prompt
      */
     function clearSelection() {
       state.selectedId = null;
+
       const iframe = document.getElementById('google-map-frame');
       const emptyOverlay = document.getElementById('mapEmptyOverlay');
       const loadingOverlay = document.getElementById('mapLoadingOverlay');
@@ -687,10 +431,10 @@
     }
 
     /**
-     * Step forward or backward through currently visible gares
+     * Step forward or backward through gares
      */
     function stepSelection(delta) {
-      const visible = getFilteredAndSortedGares();
+      const visible = getSortedGares();
       if (visible.length === 0) return;
 
       if (!state.selectedId) {
@@ -709,67 +453,23 @@
     }
 
     /**
-     * Toggle Confirmed review status for a station and persist
-     */
-    function toggleConfirmedStatus(id) {
-      const gare = GARES_DATA.find((g) => g.id === id);
-      if (!gare) return;
-
-      if (state.confirmedIds.has(id)) {
-        state.confirmedIds.delete(id);
-        showToast(`Unmarked ${gare.name}`);
-      } else {
-        state.confirmedIds.add(id);
-        showToast(`Confirmed ${gare.name}`);
-      }
-
-      saveConfirmedIds(state.confirmedIds);
-      updateConfirmedProgressUI();
-      renderTable();
-    }
-
-    function updateConfirmedProgressUI() {
-      const count = state.confirmedIds.size;
-      const textEl = document.getElementById('confirmedProgressText');
-      if (textEl) {
-        textEl.textContent = `${count} / ${GARES_DATA.length} Confirmed`;
-      }
-    }
-
-    /**
-     * Render the 6-column data table (with Confirmed review status)
+     * Render the 3-column data table (City Name, Country, ISO)
      */
     function renderTable() {
-      const visibleGares = getFilteredAndSortedGares();
+      const visibleGares = getSortedGares();
       const tbody = document.getElementById('garesTableBody');
-      const emptyState = document.getElementById('emptyState');
       const statusText = document.getElementById('tableStatusText');
 
       statusText.textContent = `Showing ${visibleGares.length} of ${GARES_DATA.length} gares`;
 
-      if (visibleGares.length === 0) {
-        tbody.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      emptyState.classList.remove('flex');
-
       const rowsHtml = visibleGares
         .map((gare) => {
           const isSelected = gare.id === state.selectedId;
-          const isConfirmed = state.confirmedIds.has(gare.id);
           const meta = COUNTRY_META[gare.iso];
 
           const rowClasses = isSelected
             ? `${meta.rowActiveBg} border-l-4 ${meta.rowActiveBorder} font-medium`
             : 'hover:bg-slate-50/90 border-l-4 border-l-transparent';
-
-          const checkBtnClasses = isConfirmed
-            ? 'bg-emerald-600 border-emerald-600 text-white shadow-2xs'
-            : 'bg-white border-slate-300 text-transparent hover:border-emerald-500';
 
           return `
             <tr
@@ -779,21 +479,7 @@
               aria-selected="${isSelected}"
               class="gare-row cursor-pointer transition-colors duration-150 focus:outline-none focus:bg-slate-100 ${rowClasses}"
             >
-              <td class="py-2.5 pl-3 sm:pl-5 pr-1 text-center whitespace-nowrap">
-                <button
-                  type="button"
-                  data-confirm-id="${gare.id}"
-                  aria-label="${isConfirmed ? 'Unmark' : 'Confirm'} ${escapeHtml(gare.name)}"
-                  aria-pressed="${isConfirmed}"
-                  title="${isConfirmed ? 'Confirmed (click to unmark)' : 'Mark as confirmed'}"
-                  class="confirm-toggle-btn inline-flex items-center justify-center w-5 h-5 rounded-md border transition active:scale-90 cursor-pointer ${checkBtnClasses}"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </button>
-              </td>
-              <td class="py-2.5 pl-2 pr-2 text-slate-900 font-semibold whitespace-nowrap">
+              <td class="py-2.5 pl-4 sm:pl-6 pr-2 text-slate-900 font-semibold whitespace-nowrap">
                 <div class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${meta.hex};"></span>
                   <span>${escapeHtml(gare.name)}</span>
@@ -802,16 +488,10 @@
               <td class="py-2.5 px-2 text-slate-600 whitespace-nowrap">
                 ${escapeHtml(gare.country)}
               </td>
-              <td class="py-2.5 px-2 whitespace-nowrap">
+              <td class="py-2.5 pl-2 pr-4 sm:pr-6 whitespace-nowrap">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wide border ${meta.badgeBg} ${meta.badgeText} ${meta.badgeBorder}">
                   ${gare.iso}
                 </span>
-              </td>
-              <td class="py-2.5 px-2 text-right font-mono text-[12px] text-slate-600 tabular-nums whitespace-nowrap">
-                ${gare.lat.toFixed(4)}
-              </td>
-              <td class="py-2.5 pl-2 pr-4 sm:pr-6 text-right font-mono text-[12px] text-slate-600 tabular-nums whitespace-nowrap">
-                ${gare.lng.toFixed(4)}
               </td>
             </tr>
           `;
@@ -840,59 +520,6 @@
     }
 
     /**
-     * Update country filter pills active styling
-     */
-    function updateFilterPillsUI() {
-      document.querySelectorAll('.filter-pill').forEach((pill) => {
-        const isActive = pill.dataset.filter === state.countryFilter;
-        if (isActive) {
-          pill.className =
-            'filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white shadow-xs';
-        } else {
-          pill.className =
-            'filter-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/75 border border-transparent';
-        }
-      });
-    }
-
-    /**
-     * Export currently filtered & sorted gares to a downloadable CSV file
-     */
-    function exportFilteredCsv() {
-      const list = getFilteredAndSortedGares();
-      if (list.length === 0) {
-        showToast('No rows to export');
-        return;
-      }
-
-      const headers = ['City Name', 'Country', 'ISO 3166-1 alpha-2', 'Latitude', 'Longitude', 'Review Status'];
-      const csvRows = [
-        headers.join(','),
-        ...list.map((g) =>
-          [
-            `"${g.name.replace(/"/g, '""')}"`,
-            `"${g.country.replace(/"/g, '""')}"`,
-            g.iso,
-            g.lat.toFixed(4),
-            g.lng.toFixed(4),
-            state.confirmedIds.has(g.id) ? 'Confirmed' : 'Unconfirmed'
-          ].join(',')
-        )
-      ];
-
-      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'west_africa_gares_review.csv';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast(`Exported ${list.length} gares to CSV`);
-    }
-
-    /**
      * Switch Google Maps layer type ('m' = Map, 'k' = Satellite)
      */
     function setMapType(type) {
@@ -913,10 +540,10 @@
     }
 
     /**
-     * Switch Google Maps zoom preset (7 = Country, 8 = Region, 10 = District, 12 = Town)
+     * Set Google Maps zoom level preset
      */
-    function setZoomPreset(zoomVal) {
-      const z = Number(zoomVal);
+    function setZoomPreset(zoom) {
+      const z = Number(zoom);
       if (state.zoomLevel === z) return;
       state.zoomLevel = z;
 
@@ -933,75 +560,11 @@
       }
     }
 
-    function updateUnconfirmedFilterUI() {
-      const btn = document.getElementById('unconfirmedOnlyBtn');
-      const dot = document.getElementById('unconfirmedDot');
-      if (!btn || !dot) return;
-      btn.setAttribute('aria-pressed', String(state.unconfirmedOnly));
-      if (state.unconfirmedOnly) {
-        btn.className =
-          'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-amber-600 text-white shadow-2xs';
-        dot.className = 'w-2 h-2 rounded-full bg-white';
-      } else {
-        btn.className =
-          'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/75 border border-transparent';
-        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-      }
-    }
-
     /**
      * Bind all UI Event Listeners
      */
     function bindEvents() {
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
       const tbody = document.getElementById('garesTableBody');
-
-      // Search input
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
-        renderTable();
-      });
-
-      clearSearchBtn.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        searchInput.focus();
-        renderTable();
-      });
-
-      // Export CSV
-      document.getElementById('exportCsvBtn').addEventListener('click', exportFilteredCsv);
-
-      // Empty state reset button
-      document.getElementById('resetFiltersEmptyBtn').addEventListener('click', () => {
-        state.searchQuery = '';
-        state.countryFilter = 'ALL';
-        state.unconfirmedOnly = false;
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        updateFilterPillsUI();
-        updateUnconfirmedFilterUI();
-        renderTable();
-      });
-
-      // Unconfirmed-only filter toggle
-      document.getElementById('unconfirmedOnlyBtn').addEventListener('click', () => {
-        state.unconfirmedOnly = !state.unconfirmedOnly;
-        updateUnconfirmedFilterUI();
-        renderTable();
-      });
-
-      // Country filter pills
-      document.querySelectorAll('.filter-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          state.countryFilter = pill.dataset.filter;
-          updateFilterPillsUI();
-          renderTable();
-        });
-      });
 
       // Column header sorting
       document.querySelectorAll('.sort-header').forEach((th) => {
@@ -1017,14 +580,8 @@
         });
       });
 
-      // Delegated row click/tap & confirm toggle on table body
+      // Delegated row click/tap on table body
       tbody.addEventListener('click', (e) => {
-        const confirmBtn = e.target.closest('button[data-confirm-id]');
-        if (confirmBtn) {
-          e.stopPropagation();
-          toggleConfirmedStatus(Number(confirmBtn.dataset.confirmId));
-          return;
-        }
         const row = e.target.closest('tr[data-gare-id]');
         if (!row) return;
         const id = Number(row.dataset.gareId);
@@ -1054,19 +611,8 @@
       // Map Toolbar: Clear Map button
       document.getElementById('clearMapBtn').addEventListener('click', clearSelection);
 
-      // Global Keyboard Shortcuts ('/', 'ArrowUp', 'ArrowDown', 'Escape')
+      // Global Keyboard Shortcuts ('ArrowUp', 'ArrowDown', 'Escape')
       document.addEventListener('keydown', (e) => {
-        const activeTag = document.activeElement ? document.activeElement.tagName : '';
-        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
-
-        if (e.key === '/' && !isTyping) {
-          e.preventDefault();
-          searchInput.focus();
-          return;
-        }
-
-        if (isTyping) return;
-
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           stepSelection(1);
@@ -1082,7 +628,6 @@
 
     // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
-      updateConfirmedProgressUI();
       renderTable();
       bindEvents();
     });
